@@ -1,0 +1,81 @@
+{
+  "info": {
+    "name": "To-Do List REST API",
+    "description": "Sample requests for the collaborative To-Do List API (Create, Read All, Read One, Update, Delete).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/tasks" },
+    { "key": "taskId", "value": "REPLACE_WITH_A_REAL_TASK_ID" }
+  ],
+  "item": [
+    {
+      "name": "Create Task",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Finish REST API assignment\",\n  \"description\": \"Implement CRUD endpoints with validation\",\n  \"dueDate\": \"2026-08-20T00:00:00.000Z\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}", "host": ["{{baseUrl}}"] }
+      }
+    },
+    {
+      "name": "Get All Tasks",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}", "host": ["{{baseUrl}}"] }
+      }
+    },
+    {
+      "name": "Get Completed Tasks Only",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}?completed=true",
+          "host": ["{{baseUrl}}"],
+          "query": [{ "key": "completed", "value": "true" }]
+        }
+      }
+    },
+    {
+      "name": "Get Single Task",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/{{taskId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["{{taskId}}"]
+        }
+      }
+    },
+    {
+      "name": "Update Task (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"isCompleted\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/{{taskId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["{{taskId}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete Task",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/{{taskId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["{{taskId}}"]
+        }
+      }
+    }
+  ]
+}
